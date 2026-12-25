@@ -109,7 +109,7 @@ function LandPage() {
           <a href="#analytics">Analytics</a>
         </nav>
 
-        <a className="nav-cta" href="/">
+        <a className="nav-cta" href="/model-select">
           Open App
         </a>
       </header>
