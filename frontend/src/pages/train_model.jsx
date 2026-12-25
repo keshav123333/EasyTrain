@@ -249,11 +249,19 @@ function TrainModel() {
 
             <div className="report-card">
               <div className="report-card__header">
-                <div>
-                  <p className="panel-kicker">Generated report</p>
-                  <h3>Interactive profiling summary</h3>
-                </div>
-              </div>
+  <div>
+    <p className="panel-kicker">Generated report</p>
+    <h3>Interactive profiling summary</h3>
+  </div>
+
+  <a
+    className="download-link"
+    href={`${API_URL}${result["report_download_url"]}`}
+    download
+  >
+    Download report
+  </a>
+</div>
               <div className="report-frame">
                 <iframe
                   src={`${API_URL}${result["report_url"]}`}
