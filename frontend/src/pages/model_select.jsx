@@ -1,6 +1,7 @@
 import {useState} from "react";
 import { useNavigate } from "react-router-dom";  
 import axios from "axios";
+import API_URL from "../api";
  
 import "./model_select.css";
 
@@ -23,7 +24,7 @@ try {
     const formData=new FormData();
 formData.append("file",file);
 formData.append("target",target);
-const res=await axios.post("https://laughing-space-garbanzo-7v9wv67j9xr4hrgj7-8000.app.github.dev/upload",formData,
+const res=await axios.post(`${API_URL}/upload`,formData,
      
 )
 

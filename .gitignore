@@ -1,0 +1,12 @@
+
+# Generated ML artifacts
+backend/trained_models/*
+backend/reports/*
+!backend/trained_models/.gitkeep
+!backend/reports/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env

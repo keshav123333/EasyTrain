@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import { useLocation } from "react-router-dom";
 import "./train_model.css";
 
@@ -29,13 +30,13 @@ function TrainModel() {
     try {
       setIsTraining(true);
       const res = await axios.post(
-        "https://laughing-space-garbanzo-7v9wv67j9xr4hrgj7-8000.app.github.dev/model",
+        `${API_URL}/model`,
         formData
       );
       setResult(res.data);
 
       window.open(
-        `https://laughing-space-garbanzo-7v9wv67j9xr4hrgj7-8000.app.github.dev${res.data["report_url"]}`,
+        `${API_URL}${res.data["report_url"]}`,
         "_blank"
       );
     } catch (err) {
@@ -51,7 +52,7 @@ function TrainModel() {
         setIsFetchingParameters(true);
 
         const param = await axios.get(
-          `https://laughing-space-garbanzo-7v9wv67j9xr4hrgj7-8000.app.github.dev/model/parameters/${modelType}/${type}`
+          `${API_URL}/model/parameters/${modelType}/${type}`
         );
 
         setParameters(param.data.parameters);
@@ -226,7 +227,7 @@ function TrainModel() {
                 <span className="result-hero__label">Model artifact</span>
                 <a
                   className="download-link"
-                  href={`https://laughing-space-garbanzo-7v9wv67j9xr4hrgj7-8000.app.github.dev${result["model_key"]}`}
+                  href={`${API_URL}${result["model_key"]}`}
                   download
                 >
                   Download trained model
@@ -255,7 +256,7 @@ function TrainModel() {
               </div>
               <div className="report-frame">
                 <iframe
-                  src={`https://laughing-space-garbanzo-7v9wv67j9xr4hrgj7-8000.app.github.dev${result["report_url"]}`}
+                  src={`${API_URL}${result["report_url"]}`}
                   width="100%"
                   height="900px"
                   title="Profiling Report"
